@@ -1,0 +1,6 @@
+[
+  { "id": "1", "stepNumber": "01", "title": "Discovery", "description": "We start by unearthing your current data, challenges, and goals.", "displayOrder": 0, "isVisible": true },
+  { "id": "2", "stepNumber": "02", "title": "Strategy", "description": "I build a custom roadmap to bridge the gap between where you are and where you want to be.", "displayOrder": 1, "isVisible": true },
+  { "id": "3", "stepNumber": "03", "title": "Execution", "description": "We implement the plan with precision, focusing on high-impact actions.", "displayOrder": 2, "isVisible": true },
+  { "id": "4", "stepNumber": "04", "title": "Optimization", "description": "Continuous monitoring and refining to ensure sustainable growth.", "displayOrder": 3, "isVisible": true }
+]

@@ -1,0 +1,45 @@
+{
+  "home": {
+    "hero": {
+      "rotatingWords": ["goals", "users", "data", "intent", "gaps", "story"],
+      "description": "I help brands find the hidden gold in their analytics, content, and user journeys. No fluff, just deep excavation for growth.",
+      "ctaText": "Explore Services"
+    },
+    "problems": {
+      "title": "Does this sound familiar?",
+      "items": [
+        "You're drowning in data but starving for actionable insights.",
+        "Your traffic is growing, but your revenue remains flat.",
+        "You're creating content that no one seems to be finding or reading.",
+        "Technical SEO feels like a black box you can't unlock.",
+        "You're guessing at strategy instead of following a roadmap."
+      ]
+    },
+    "solution": {
+      "title": "Stop guessing. Start growing.",
+      "description": "I turn chaotic data into a clear, actionable growth engine. No fluff, just results-driven strategy that bridges the gap between technical execution and brand storytelling.",
+      "benefits": [
+        "Clear, prioritized roadmaps backed by data",
+        "High-intent traffic that actually converts",
+        "Technical foundation built for scale",
+        "Content strategy that drives real revenue"
+      ]
+    },
+    "whyMe": {
+      "sectionLabel": "WHY SARAHDIGS?",
+      "headline": "Most consultants skim the surface. I bring a shovel."
+    }
+  },
+  "about": {
+    "intro": {
+      "name": "Sarah!",
+      "intro": "A marketing consultant who digs deep into search, data, and user behavior to help brands grow organically.",
+      "title": "Meet",
+      "imageUrl": "https://res.cloudinary.com/drayru4zu/image/upload/v1767384935/sarahdigs/uk7sxctgi1ilhvtifpn2.jpg",
+      "tagline1": "Depth over Speed",
+      "tagline2": "Data over Guesswork",
+      "tagline3": "Clarity over Jargon"
+    }
+  },
+  "consultations": {}
+}

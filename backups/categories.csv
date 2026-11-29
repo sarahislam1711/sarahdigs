@@ -1,0 +1,5 @@
+id,name,slug,description,parent_id,icon_name,bg_color,text_color,display_order
+29da5196-2750-486d-87e3-7bcf2a2fb87e,perspective,perspective,"industry takes, what things actually mean for your business",,,,,1
+c975565e-7a27-45ff-a645-8897786e93a7,the studio,the-studio,"operations, productivity, how you work",,,,,2
+14cfea66-67cb-491e-aaac-1f20faacb801,tools,tools,"reviews, comparisons, what you use and why",,,,,3
+6d9b47ea-df10-4799-bc5a-d90c71f03e19,foundations,foundations,"website strategy, why things fail, what drives growth",,,,,4

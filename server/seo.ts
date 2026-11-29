@@ -435,97 +435,7 @@ export async function resolveMeta(rawUrl: string): Promise<ResolvedMeta> {
     }
   }
 
-  // blog post: /journal/post/:slug
-  const postMatch = pathname.match(/^\/journal\/post\/([^/]+)$/);
-  if (postMatch) {
-    try {
-      const post = await storage.getBlogPostBySlug(postMatch[1]);
-      if (post) {
-        const description =
-          post.metaDescription ?? post.excerpt ?? DEFAULTS.description;
-        const image = absoluteUrl(post.featuredImageUrl) ?? DEFAULTS.ogImage;
-        const blogPostingLd = {
-          "@context": "https://schema.org",
-          "@type": "BlogPosting",
-          headline: post.title,
-          description,
-          image: absoluteUrl(post.featuredImageUrl) ?? undefined,
-          datePublished: post.publishedAt ?? post.createdAt,
-          dateModified: post.updatedAt,
-          author: {
-            "@type": "Person",
-            name: "Sarah Islam",
-            url: `${SITE_URL}/about`,
-          },
-          publisher: ORG_PUBLISHER,
-          mainEntityOfPage: `${SITE_URL}${pathname}`,
-        };
-        return withDefaults(
-          {
-            title: withTitleSuffix(post.metaTitle ?? post.title),
-            description,
-            canonical: `${SITE_URL}${pathname}`,
-            ogImage: image,
-            ogType: "article",
-            jsonLd: [
-              blogPostingLd,
-              breadcrumbLd([
-                { name: "Home", url: "/" },
-                { name: "Journal", url: "/journal" },
-                { name: post.title, url: pathname },
-              ]),
-            ],
-            bodyHtml: articleBodyHtml({
-              title: post.title,
-              contentHtml: post.content,
-              publishedAt: post.publishedAt ?? post.createdAt,
-            }),
-          },
-          pathname,
-        );
-      }
-    } catch (err) {
-      console.error("[seo] post lookup failed", err);
-    }
-  }
-
-  // journal index: /journal — list recent posts as crawler-facing links + Blog schema
-  if (pathname === "/journal") {
-    const base = STATIC_ROUTES["/journal"] ?? {};
-    try {
-      const posts = (await storage.getPublishedBlogPosts()).slice(0, 20);
-      const links = posts
-        .map(
-          (p: any) =>
-            `<li><a href="/journal/post/${esc(p.slug)}">${esc(p.title)}</a></li>`,
-        )
-        .join("");
-      const blogLd = {
-        "@context": "https://schema.org",
-        "@type": "Blog",
-        name: "the journal | sarahdigs",
-        url: `${SITE_URL}/journal`,
-        blogPost: posts.map((p: any) => ({
-          "@type": "BlogPosting",
-          headline: p.title,
-          url: `${SITE_URL}/journal/post/${p.slug}`,
-          datePublished: p.publishedAt ?? p.createdAt,
-        })),
-      };
-      return withDefaults(
-        {
-          ...base,
-          canonical: `${SITE_URL}/journal`,
-          jsonLd: [blogLd],
-          bodyHtml: `<main><h1>the journal</h1><ul>${links}</ul></main>`,
-        },
-        pathname,
-      );
-    } catch (err) {
-      console.error("[seo] journal index lookup failed", err);
-      return withDefaults(base, pathname);
-    }
-  }
+  // journal routes removed (all 301'd by redirects middleware)
 
   // service (offering) pages — server-render body + Service/FAQ schema
   const service = SERVICE_PAGES[pathname];
@@ -581,36 +491,7 @@ export async function resolveMeta(rawUrl: string): Promise<ResolvedMeta> {
   const staticMeta = STATIC_ROUTES[pathname];
   if (staticMeta) return withDefaults(staticMeta, pathname);
 
-  // journal category: /journal/:category
-  const categoryMatch = pathname.match(/^\/journal\/([^/]+)$/);
-  if (categoryMatch) {
-    try {
-      const categories = await storage.getCategories();
-      const category = categories.find((c) => c.slug === categoryMatch[1]);
-      if (category) {
-        const description =
-          category.description ??
-          `essays and field notes on ${category.name.toLowerCase()} from ${SITE_NAME}.`;
-        return withDefaults(
-          {
-            title: withTitleSuffix(`${category.name} | journal`),
-            description,
-            canonical: `${SITE_URL}${pathname}`,
-            jsonLd: [
-              breadcrumbLd([
-                { name: "Home", url: "/" },
-                { name: "Journal", url: "/journal" },
-                { name: category.name, url: pathname },
-              ]),
-            ],
-          },
-          pathname,
-        );
-      }
-    } catch (err) {
-      console.error("[seo] category lookup failed", err);
-    }
-  }
+  // journal category routes removed (all 301'd by redirects middleware)
 
   // fallback — keep canonical pointed at the URL itself, not the homepage
   return withDefaults({}, pathname);
