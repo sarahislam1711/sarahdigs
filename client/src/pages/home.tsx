@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from "react";
-import type { ProcessStep, Service, Project, BlogPost } from "@shared/schema";
+import type { ProcessStep, Service, Project } from "@shared/schema";
 import { motion, AnimatePresence, useInView, useScroll, useTransform } from "framer-motion";
 import {
   ArrowDownRight,
@@ -1248,119 +1248,6 @@ const NotSureWhereToStart = () => {
   );
 };
 
-const JournalTeaser = () => {
-  const { data: posts = [] } = useQuery<BlogPost[]>({
-    queryKey: ["/api/blog/posts"],
-  });
-
-  const recent = [...posts]
-    .filter((p) => p.publishedAt)
-    .sort((a, b) => {
-      const aDate = new Date(a.publishedAt || a.createdAt || 0).getTime();
-      const bDate = new Date(b.publishedAt || b.createdAt || 0).getTime();
-      return bDate - aDate;
-    })
-    .slice(0, 3);
-
-  // Fallback so the section always has something to render in dev/empty states
-  const placeholderRows = [
-    { slug: "#", title: "the case for stopping at 'good enough'", category: "strategy", date: "may 2026", read: "4 min read" },
-    { slug: "#", title: "how to audit your own website in 30 minutes", category: "audits", date: "april 2026", read: "6 min read" },
-    { slug: "#", title: "why your homepage isn't converting", category: "conversion", date: "march 2026", read: "5 min read" },
-  ];
-
-  const formatDate = (raw: Date | string | null | undefined) => {
-    if (!raw) return "";
-    const d = new Date(raw);
-    return d
-      .toLocaleDateString("en-US", { month: "long", year: "numeric" })
-      .toLowerCase();
-  };
-
-  const readTime = (content?: string | null) => {
-    if (!content) return "3 min";
-    const words = content.replace(/<[^>]+>/g, "").split(/\s+/).length;
-    return `${Math.max(1, Math.ceil(words / 200))} min`;
-  };
-
-  const rows =
-    recent.length > 0
-      ? recent.map((p) => {
-          // Try to read first category if the API returned it embedded
-          const cats = (p as unknown as { categories?: { name: string }[] }).categories;
-          return {
-            slug: p.slug,
-            title: p.title,
-            category: cats && cats.length > 0 ? cats[0].name.toLowerCase() : "",
-            date: formatDate(p.publishedAt),
-            read: readTime(p.content),
-          };
-        })
-      : placeholderRows;
-
-  return (
-    <section className="pt-12 pb-14 bg-[#F4F1EA] relative z-[2]">
-      <div className="container mx-auto px-6">
-        <ScrollReveal>
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-12">
-            <div>
-              <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#6B1421] mb-3 block">
-                from the journal
-              </span>
-              <h2 className="font-display font-bold text-3xl md:text-4xl lg:text-5xl tracking-tight text-[#181612] lowercase">
-                things worth <span className="text-[#6B1421]">reading</span>.
-              </h2>
-            </div>
-            <Link
-              href="/journal"
-              className="group inline-flex items-center gap-2 text-sm font-medium lowercase text-[#181612] hover:text-[#6B1421] transition-colors self-start md:self-end"
-            >
-              <span className="relative">
-                all posts
-                <span className="absolute left-0 -bottom-0.5 h-px w-full bg-[#6B1421] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out" />
-              </span>
-              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
-            </Link>
-          </div>
-        </ScrollReveal>
-
-        <div className="border-y border-[#181612]/[0.12]">
-          {rows.map((row, i) => (
-            <ScrollReveal key={`${row.slug}-${i}`} delay={i * 0.06}>
-              <Link
-                href={row.slug.startsWith("/") || row.slug === "#" ? row.slug : `/journal/post/${row.slug}`}
-                className="group flex flex-col md:flex-row md:items-center md:justify-between gap-3 md:gap-8 py-6 md:py-7 px-2 -mx-2 border-t border-[#181612]/[0.12] first:border-t-0 transition-all hover:bg-[#E7E2D6]/30 rounded-md"
-              >
-                <div className="flex items-center gap-4 md:gap-6 min-w-0 flex-1">
-                  <span className="font-mono text-xs text-ink-mid tabular-nums shrink-0">
-                    0{i + 1}
-                  </span>
-                  <span className="text-base md:text-lg font-medium text-[#181612] group-hover:text-[#6B1421] transition-colors lowercase truncate">
-                    {row.title}
-                  </span>
-                </div>
-                <div className="flex items-center gap-3 shrink-0 md:pl-8">
-                  {row.category && (
-                    <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#F4F1EA] bg-[#6B1421] rounded-md px-2 py-1 shrink-0">
-                      {row.category}
-                    </span>
-                  )}
-                  <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-mid">
-                    {row.date} · {row.read}
-                  </span>
-                  <ArrowUpRight
-                    className="h-4 w-4 text-[#6B1421] opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all"
-                    strokeWidth={1.75}
-                  />
-                </div>
-              </Link>
-            </ScrollReveal>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-};
 
 const Contact = () => {
   const { toast } = useToast();
@@ -1574,7 +1461,6 @@ export default function Home() {
       {/* <Testimonials /> */}
       <SelectedWork />
       <NotSureWhereToStart />
-      <JournalTeaser />
       <Contact />
       <FooterComponent />
     </div>

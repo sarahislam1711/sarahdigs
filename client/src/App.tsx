@@ -17,14 +17,10 @@ import Contact from "@/pages/contact";
 import About from "@/pages/about";
 import Privacy from "@/pages/privacy";
 import Terms from "@/pages/terms";
-import Journal from "@/pages/journal";
-import JournalCategory from "@/pages/journal-category";
-import BlogPostPage from "@/pages/blog-post";
 import Projects from "@/pages/projects";
 import ProjectDetail from "@/pages/project-detail";
 import ServiceDynamic from "@/pages/service-dynamic";
 import DigInConsultations from "@/pages/dig-in-consultations";
-import ConsultationDetail from "@/pages/consultation-detail";
 import DigOnDemand from "@/pages/dig-on-demand";
 import TheFullDig from "@/pages/the-full-dig";
 import AdminLogin from "@/pages/admin/login";
@@ -67,12 +63,8 @@ function Router() {
         <Route path="/terms"><PageTransition><Terms /></PageTransition></Route>
         <Route path="/projects"><PageTransition><Projects /></PageTransition></Route>
         <Route path="/projects/:slug"><PageTransition><ProjectDetail /></PageTransition></Route>
-        <Route path="/journal"><PageTransition><Journal /></PageTransition></Route>
-        <Route path="/journal/post/:slug"><PageTransition><BlogPostPage /></PageTransition></Route>
-        <Route path="/journal/:category"><PageTransition><JournalCategory /></PageTransition></Route>
 
         {/* Admin routes - MUST come before /services/:slug */}
-        {/* Admin — Journal only */}
         <Route path="/admin"><Redirect to="/admin/posts" /></Route>
         <Route path="/admin/login"><PageTransition><AdminLogin /></PageTransition></Route>
         <Route path="/admin/posts"><PageTransition><AdminPosts /></PageTransition></Route>
@@ -89,10 +81,6 @@ function Router() {
         <Route path="/the-full-dig"><PageTransition><TheFullDig /></PageTransition></Route>
         <Route path="/dig-on-demand"><PageTransition><DigOnDemand /></PageTransition></Route>
         <Route path="/dig-in-consultations"><PageTransition><DigInConsultations /></PageTransition></Route>
-        <Route path="/dig-in-consultations/quarterly-strategy-review">
-          <Redirect to="/dig-in-consultations" />
-        </Route>
-        <Route path="/dig-in-consultations/:slug"><PageTransition><ConsultationDetail /></PageTransition></Route>
         <Route path="/services/:slug"><PageTransition><ServiceDynamic /></PageTransition></Route>
 
         <Route><PageTransition><NotFound /></PageTransition></Route>
