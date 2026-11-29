@@ -1,0 +1,47 @@
+[
+  {
+    "id": "1",
+    "title": "SEO & Organic Growth",
+    "slug": "seo",
+    "shortDescription": "Comprehensive audit of your technical foundation, content gaps, and opportunity landscape.",
+    "iconName": "Search",
+    "heroTitle": "SEO & Organic Growth",
+    "heroSubtitle": "Stop renting your audience. Start owning it.",
+    "heroDescription": "We build data-backed organic growth engines that compound over time. No hacks, just deep technical foundations and content that converts.",
+    "ctaBookText": "Book a Free Consultation",
+    "ctaServiceText": "Start Digging",
+    "diagnosticTitle": "Is this for you?",
+    "diagnosticItems": ["You have traffic but it doesn't convert", "You've been hit by an algorithm update and can't recover", "You're publishing content but nobody is reading it", "You want to reduce reliance on paid ads", "Technical SEO feels like a black box"],
+    "promiseText": "We turn search into your most profitable, predictable revenue channel.",
+    "whatYouGetTitle": "What you'll get",
+    "whatYouGetDescription": "A comprehensive excavation of your current organic performance and a roadmap to market dominance.",
+    "whatYouGetItems": [
+      { "title": "Technical Deep Dive", "desc": "Full audit of crawlability, indexability, and site architecture." },
+      { "title": "Keyword Excavation", "desc": "Finding high-intent terms your competitors are missing." },
+      { "title": "Content Strategy", "desc": "A calendar of content designed to rank and convert." },
+      { "title": "Authority Building", "desc": "Ethical link acquisition strategies that actually work." }
+    ],
+    "whatToExpectItems": ["Clear roadmap for 6-12 months", "Fixes for critical technical debt", "Content that drives qualified leads", "Transparent monthly reporting", "Sustainable traffic growth", "Reduced CAC"],
+    "proofStat": "+450% Traffic",
+    "proofText": "See how we helped TechFlow scale their organic traffic from 5k to 50k monthly visitors in just 12 months.",
+    "proofProjectLink": "/projects/techflow",
+    "proofProjectTitle": "TechFlow SaaS",
+    "whatYouGetImages": null,
+    "proofBeforeImage": null,
+    "proofAfterImage": null,
+    "nextSteps": [
+      { "title": "Book a Call", "desc": "We discuss your current challenges and goals.", "bullets": ["Review current performance metrics", "Discuss immediate growth goals", "Identify technical blockers"] },
+      { "title": "The Audit", "desc": "We dig deep into your data to find the opportunities.", "bullets": ["Comprehensive technical health check", "Competitor gap analysis", "Keyword opportunity mapping"] },
+      { "title": "The Roadmap", "desc": "We present a clear plan of action to hit your targets.", "bullets": ["Prioritized action plan", "Resource & timeline estimation", "Projected traffic & revenue impact"] }
+    ],
+    "finalCtaTitle": "Ready to grow organically?",
+    "finalCtaSubtitle": "Stop guessing and start growing with data-backed SEO.",
+    "finalCtaButtonText": "Book Your Strategy Call",
+    "finalCtaMicroProof": "Join 50+ founders scaling with organic search",
+    "heroBackgroundImage": null,
+    "displayOrder": 0,
+    "isVisible": true,
+    "createdAt": "2024-01-01T00:00:00.000Z",
+    "updatedAt": "2024-01-01T00:00:00.000Z"
+  }
+]

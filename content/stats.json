@@ -1,0 +1,6 @@
+[
+  { "id": "1", "value": "6+", "label": "Years Experience", "displayOrder": 0, "isVisible": true },
+  { "id": "2", "value": "$10M+", "label": "Revenue Generated", "displayOrder": 1, "isVisible": true },
+  { "id": "3", "value": "400%", "label": "Avg. Traffic Growth", "displayOrder": 2, "isVisible": true },
+  { "id": "4", "value": "50+", "label": "Happy Clients", "displayOrder": 3, "isVisible": true }
+]
