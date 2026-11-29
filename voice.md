@@ -99,6 +99,13 @@ Short. Lowercase. Contrast. No empty words. One promise.
 3. Does the "dig" metaphor earn its spot, or is it decorative? Keep or cut.
 4. Is there an em dash? Rewrite.
 5. Does it hedge? Rewrite into a verdict.
+6. Does this page say the same thing as another page, just with the industry swapped? Rewrite the hero with an angle that only matters to this buyer.
+
+## No templated pages
+
+Each page serves a different buyer moment. A twelve-vertical site where every H1 reads "[service] website design for [industry]" is template, not studio. SEO still wants the vertical in a heading, yes, but the hero promise should change per buyer. A lawyer needs to be the one AI cites by name. A dentist needs new patients landing before anyone else's calendar fills. A restaurant needs the "best brunch near me" query to end at their booking page. Different fears, different wins, different copy.
+
+**Rule:** the H1 can repeat the vertical and the service. The hero sentence under it must not. Never two vertical pages with the same hero sentence.
 
 ## Open decisions
 
