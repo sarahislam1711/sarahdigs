@@ -326,9 +326,6 @@ export const Navbar = ({ theme = "light" }: NavbarProps) => {
           <Link href="/projects" className={linkClasses}>
             <StableLink label="work" />
           </Link>
-          <Link href="/journal" className={linkClasses}>
-            <StableLink label="journal" />
-          </Link>
 
           <Link href="/contact">
             <Button className="font-medium px-6 bg-[#1B1B1B] hover:bg-[#6B1421] text-white">
@@ -414,13 +411,6 @@ export const Navbar = ({ theme = "light" }: NavbarProps) => {
                 className="block py-4 text-2xl lowercase hover:text-[#6B1421] transition-colors"
               >
                 work
-              </Link>
-              <Link
-                href="/journal"
-                onClick={() => setMobileOpen(false)}
-                className="block py-4 text-2xl lowercase hover:text-[#6B1421] transition-colors"
-              >
-                journal
               </Link>
             </div>
 
