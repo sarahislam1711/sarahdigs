@@ -1,0 +1,23 @@
+{
+  "about": {
+    "name": "Sarah!",
+    "intro": "A marketing consultant who digs deep into search, data, and user behavior to help brands grow organically.",
+    "title": "Meet",
+    "imageUrl": "https://res.cloudinary.com/drayru4zu/image/upload/v1767384935/sarahdigs/uk7sxctgi1ilhvtifpn2.jpg",
+    "tagline1": "Depth over Speed",
+    "tagline2": "Data over Guesswork",
+    "tagline3": "Clarity over Jargon"
+  },
+  "home": {
+    "ctaText": "Explore Services",
+    "description": "I help brands find the hidden gold in their analytics, content, and user journeys. No fluff, just deep excavation for growth.",
+    "rotatingWords": [
+      "goals",
+      "users",
+      "data",
+      "intent",
+      "gaps",
+      "story"
+    ]
+  }
+}

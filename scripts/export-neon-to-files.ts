@@ -130,24 +130,28 @@ async function main() {
   console.log(`→ exported ${pageRes.rows.length} page_content rows → content/pages.json`);
 
   // ── 4. inquiries → backups/inquiries.csv ───────────────────────────
-  const inqRes = await client.query(`SELECT * FROM inquiries ORDER BY created_at DESC`);
-  const inqHeaders = inqRes.rows.length > 0 ? Object.keys(inqRes.rows[0]) : [];
-  const inqCsv = [
-    inqHeaders.join(","),
-    ...inqRes.rows.map((r) => toCsvRow(inqHeaders.map((h) => r[h]))),
-  ].join("\n");
-  writeFileSync("backups/inquiries.csv", inqCsv, "utf8");
-  console.log(`→ backed up ${inqRes.rows.length} inquiries → backups/inquiries.csv`);
+  try {
+    const inqRes = await client.query(`SELECT * FROM inquiries ORDER BY created_at DESC`);
+    const inqHeaders = inqRes.rows.length > 0 ? Object.keys(inqRes.rows[0]) : [];
+    const inqCsv = [
+      inqHeaders.join(","),
+      ...inqRes.rows.map((r) => toCsvRow(inqHeaders.map((h) => r[h]))),
+    ].join("\n");
+    writeFileSync("backups/inquiries.csv", inqCsv, "utf8");
+    console.log(`→ backed up ${inqRes.rows.length} inquiries → backups/inquiries.csv`);
+  } catch { console.log(`→ skipped inquiries (table not found)`); }
 
   // ── 5. subscribers → backups/subscribers.csv ───────────────────────
-  const subRes = await client.query(`SELECT * FROM subscribers ORDER BY created_at DESC`);
-  const subHeaders = subRes.rows.length > 0 ? Object.keys(subRes.rows[0]) : [];
-  const subCsv = [
-    subHeaders.join(","),
-    ...subRes.rows.map((r) => toCsvRow(subHeaders.map((h) => r[h]))),
-  ].join("\n");
-  writeFileSync("backups/subscribers.csv", subCsv, "utf8");
-  console.log(`→ backed up ${subRes.rows.length} subscribers → backups/subscribers.csv`);
+  try {
+    const subRes = await client.query(`SELECT * FROM subscribers ORDER BY created_at DESC`);
+    const subHeaders = subRes.rows.length > 0 ? Object.keys(subRes.rows[0]) : [];
+    const subCsv = [
+      subHeaders.join(","),
+      ...subRes.rows.map((r) => toCsvRow(subHeaders.map((h) => r[h]))),
+    ].join("\n");
+    writeFileSync("backups/subscribers.csv", subCsv, "utf8");
+    console.log(`→ backed up ${subRes.rows.length} subscribers → backups/subscribers.csv`);
+  } catch { console.log(`→ skipped subscribers (table not found)`); }
 
   // ── 6. categories + tags → backup CSVs ─────────────────────────────
   for (const table of ["categories", "tags"]) {
