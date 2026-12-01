@@ -3,7 +3,7 @@ import { Footer } from "@/components/layout/footer";
 import SEO from "@/components/SEO";
 import { serviceSchema } from "@/lib/schema";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, ArrowDown, Check, Users, X } from "lucide-react";
+import { ArrowRight, ArrowDown, Check, Users, X, Scale, Stethoscope, HardHat, Briefcase, Scissors, Building2, Dumbbell, Camera, Utensils } from "lucide-react";
 import { motion, useInView } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { openCalendly } from "@/lib/calendly";
@@ -116,6 +116,18 @@ const Stat = ({ value, label }: { value: string; label: string }) => {
     </div>
   );
 };
+
+const industries = [
+  { icon: Scale, name: "law firms", example: "family law, immigration, personal injury" },
+  { icon: Stethoscope, name: "healthcare + dental", example: "dental offices, dermatology, med spas, chiropractic, veterinary" },
+  { icon: HardHat, name: "construction + trades", example: "general contractors, hvac, plumbing, electrical, landscaping" },
+  { icon: Briefcase, name: "consulting + finance", example: "management, hr, it, accounting, financial advisors, wealth management" },
+  { icon: Building2, name: "real estate", example: "agencies, property management, brokerages, architecture, interior design" },
+  { icon: Scissors, name: "beauty + wellness", example: "salons, spas, aesthetics clinics, physical therapy" },
+  { icon: Dumbbell, name: "fitness + coaching", example: "personal trainers, studios, nutrition" },
+  { icon: Camera, name: "creative + staffing", example: "photography, videography, event planning, recruiting agencies" },
+  { icon: Utensils, name: "food + hospitality", example: "restaurants, catering, boutique hotels" },
+];
 
 const tiers = [
   {
@@ -332,11 +344,11 @@ export default function TheFullDig() {
               <ul className="space-y-4">
                 {[
                   "strategy and positioning before design",
-                  "design that converts b2b buyers",
-                  "copy and messaging rooted in how your buyers think",
+                  "design that turns visitors into clients",
+                  "copy and messaging rooted in how your clients search",
                   "built to rank on google and show up in ai search",
-                  "every page mapped to a stage in your sales cycle",
-                  "conversion paths built for considered b2b decisions",
+                  "every page mapped to a stage in your client journey",
+                  "conversion paths built for high-value decisions",
                   "a website build that's fast, clean, and yours to manage",
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-3.5">
@@ -351,6 +363,52 @@ export default function TheFullDig() {
               </ul>
             </motion.div>
           </div>
+        </div>
+      </section>
+
+      {/* 03 — INDUSTRIES */}
+      <section className="bg-ink py-16 md:py-20">
+        <div className="container mx-auto px-6 lg:px-12 max-w-6xl">
+          <div className="text-center mb-14">
+            <div className="flex items-center justify-center gap-3 mb-4">
+              <span className="h-px w-8 bg-oxblood-tint/40" />
+              <span className="text-oxblood-tint font-semibold uppercase tracking-[0.22em] text-xs">
+                who we build for
+              </span>
+              <span className="h-px w-8 bg-oxblood-tint/40" />
+            </div>
+            <h2 className="font-display font-bold tracking-tighter text-3xl md:text-5xl leading-[0.95] text-bone mb-4 lowercase">
+              your clients search before they book.
+            </h2>
+            <p className="text-bone/60 text-base md:text-lg leading-relaxed lowercase max-w-xl mx-auto">
+              we build websites for businesses where being found online is the difference between growing and guessing.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {industries.map((ind) => (
+              <motion.div
+                key={ind.name}
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ duration: 0.4 }}
+                className="group flex items-start gap-4 p-5 rounded-md border border-bone/10 hover:border-oxblood/40 hover:bg-bone/5 transition-all duration-300"
+              >
+                <span className="shrink-0 flex items-center justify-center w-10 h-10 rounded-md bg-oxblood/15 text-oxblood-tint group-hover:bg-oxblood/25 transition-colors">
+                  <ind.icon className="w-5 h-5" strokeWidth={1.75} />
+                </span>
+                <div>
+                  <h3 className="font-display font-semibold text-bone text-base lowercase mb-1">{ind.name}</h3>
+                  <p className="text-bone/50 text-sm lowercase leading-snug">{ind.example}</p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+
+          <p className="text-center text-bone/40 text-sm mt-8 lowercase">
+            don't see your industry? if your clients search before they buy, we can help.
+          </p>
         </div>
       </section>
 
