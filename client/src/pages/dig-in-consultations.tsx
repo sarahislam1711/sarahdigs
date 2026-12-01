@@ -7,43 +7,10 @@ import SEO from "@/components/SEO";
 import { serviceSchema, faqSchema } from "@/lib/schema";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
-import { ArrowRight, ArrowDown, Sparkles, Brain, LineChart, BookOpen, Mail, Zap, FileText, MessageSquare, X, Check, Loader2 } from "lucide-react";
+import { ArrowRight, ArrowDown, Mail, X, Check, Loader2 } from "lucide-react";
 import useEmblaCarousel from "embla-carousel-react";
 import { openCalendly } from "@/lib/calendly";
 
-interface ConsultationType {
-  title: string;
-  slug: string;
-  desc: string;
-  iconName: string;
-  color: string;
-}
-
-const iconComponents = {
-  Sparkles,
-  Brain,
-  LineChart,
-  Zap,
-  BookOpen,
-  Mail,
-  FileText,
-  MessageSquare,
-};
-
-type IconName = keyof typeof iconComponents;
-
-const getIconComponent = (iconName: string): React.ElementType => {
-  if (iconName in iconComponents) {
-    return iconComponents[iconName as IconName];
-  }
-  return Sparkles;
-};
-
-const defaultConsultations: ConsultationType[] = [
-  { title: "Strategic Deep Dive", slug: "strategic-deep-dive", desc: "Comprehensive analysis of your business model, market position, and growth levers.", iconName: "Sparkles", color: "bg-[#1B1B1B]" },
-  { title: "AI Workflow Optimization", slug: "ai-workflow-optimization", desc: "Tailoring AI integration to your specific team structure and operational needs.", iconName: "Brain", color: "bg-[#6B1421]" },
-  { title: "Leadership Advisory", slug: "leadership-advisory", desc: "One-on-one guidance for executives on navigating market shifts and technology trends.", iconName: "LineChart", color: "bg-[#E7E2D6] text-[#181612] border-[#181612]/10" },
-];
 
 // ──────────────────────────────────────────────────────────────────────────────
 // Lead magnet popup — captures the email via /api/subscribe (stored in the
@@ -351,67 +318,6 @@ const SoundsFamiliar = () => {
   );
 };
 
-// ──────────────────────────────────────────────────────────────────────────────
-// CONSULTATIONS CAROUSEL (kept from original, brand-aligned)
-// ──────────────────────────────────────────────────────────────────────────────
-const ConsultationsCarousel = ({ consultations }: { consultations: ConsultationType[] }) => {
-  const [emblaRef] = useEmblaCarousel({ align: "start", loop: false });
-
-  return (
-    <section className="pt-12 pb-24 bg-bone">
-      <div className="container mx-auto px-6 lg:px-12 max-w-6xl">
-        <div className="mb-12">
-          <div className="flex items-center gap-3 mb-4">
-            <span className="h-px w-8 bg-oxblood/40" />
-            <span className="text-oxblood font-semibold uppercase tracking-[0.22em] text-xs">
-              consultation types
-            </span>
-          </div>
-          <h2 className="font-display font-bold tracking-tighter text-3xl md:text-4xl lowercase max-w-3xl">
-            every session, tailored.
-          </h2>
-        </div>
-
-        {/* pt/-mt pair gives the hover lift room without the overflow-hidden clipping it */}
-        <div className="overflow-hidden pt-3 -mt-3" ref={emblaRef}>
-          <div className="flex -ml-6">
-            {consultations.map((consultation, i) => {
-              const IconComponent = getIconComponent(consultation.iconName);
-              const isLightBg = consultation.color.includes("bg-[#E7E2D6]") || consultation.color.includes("bg-bone") || consultation.color.includes("bg-stone");
-              return (
-                <div key={i} className="flex-[0_0_85%] md:flex-[0_0_48%] lg:flex-[0_0_33.4%] pl-6 min-w-0">
-                  <div className={`h-full rounded-md p-6 md:p-8 flex flex-col justify-between min-h-[280px] sm:min-h-80 transition-transform hover:-translate-y-2 hover:shadow-2xl ${consultation.color} ${consultation.color.includes("border") ? "border" : ""}`}>
-                    <div>
-                      <div className={`w-12 h-12 rounded-md flex items-center justify-center mb-6 ${isLightBg ? "bg-ink text-bone" : "bg-white/10 text-white"}`}>
-                        <IconComponent className="w-6 h-6" />
-                      </div>
-                      <h3 className={`font-display font-bold text-2xl tracking-tight lowercase mb-3 ${isLightBg ? "text-ink" : "text-bone"}`}>
-                        {consultation.title}
-                      </h3>
-                      <p className={`text-[15px] leading-relaxed lowercase ${isLightBg ? "text-ink-mid" : "text-bone/70"}`}>
-                        {consultation.desc}
-                      </p>
-                    </div>
-                    <div className="mt-8">
-                      <Link href={`/dig-in-consultations/${consultation.slug}`}>
-                        <Button
-                          variant="ghost"
-                          className={`p-0 hover:bg-transparent lowercase font-medium ${isLightBg ? "text-oxblood hover:text-ink" : "text-bone hover:text-bone/70"}`}
-                        >
-                          learn more <ArrowRight className="ml-2 w-4 h-4" />
-                        </Button>
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-};
 
 // ──────────────────────────────────────────────────────────────────────────────
 // SECTION 3 — WHAT YOU WALK AWAY WITH
@@ -763,23 +669,8 @@ const FinalCTA = () => {
 // ──────────────────────────────────────────────────────────────────────────────
 // PAGE
 // ──────────────────────────────────────────────────────────────────────────────
-interface PageContentMap {
-  consultations?: ConsultationType[];
-}
-
 export default function DigInConsultations() {
   const [leadMagnet, setLeadMagnet] = useState<LeadMagnetKind | null>(null);
-
-  const { data: pageContent = {} } = useQuery<PageContentMap>({
-    queryKey: ["/api/page-content", "consultations"],
-    queryFn: async () => {
-      const res = await fetch("/api/page-content/consultations");
-      if (!res.ok) return {};
-      return res.json();
-    },
-  });
-
-  const consultations = (pageContent.consultations as ConsultationType[]) || defaultConsultations;
 
   return (
     <div className="min-h-screen bg-bone text-ink">

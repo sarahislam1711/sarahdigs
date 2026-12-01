@@ -329,38 +329,6 @@ const FullDigTeaser = () => {
   );
 };
 
-const TheShift = () => {
-  return (
-    <section className="py-20 md:py-28 bg-[#F4F1EA] relative z-[2]">
-      <div className="container mx-auto px-6">
-        {/* Thin oxblood rule — visual "cut" / pivot */}
-        <ScrollReveal>
-          <div className="flex items-center gap-3 mb-10 md:mb-14">
-            <span className="block w-12 h-px bg-[#6B1421]" />
-            <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#6B1421]">
-              the shift
-            </span>
-          </div>
-        </ScrollReveal>
-
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-16">
-          <ScrollReveal delay={0.05} className="md:col-span-8">
-            <h2 className="font-display font-bold text-3xl md:text-5xl lg:text-6xl leading-[1.05] tracking-tight text-[#181612] lowercase">
-              your website should show up where your{" "}
-              <span className="text-[#6B1421]">clients</span> are looking.
-            </h2>
-          </ScrollReveal>
-
-          <ScrollReveal delay={0.15} className="md:col-span-7 md:col-start-6 md:mt-8">
-            <p className="text-base md:text-lg leading-relaxed text-ink-mid max-w-2xl lowercase">
-              that's not just google anymore.
-            </p>
-          </ScrollReveal>
-        </div>
-      </div>
-    </section>
-  );
-};
 
 const AI_TOOLS = [
   { name: "Google", src: logoGoogle, fit: "glyph" },

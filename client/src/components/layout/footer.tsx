@@ -15,7 +15,7 @@ export const Footer = () => {
             sarah<span className="text-[#6B1421]">digs</span>.
           </Link>
           <p className="text-sm text-[#F4F1EA]/55 leading-snug lowercase">
-            built to get you found & keep you running.
+            websites that rank. systems that run.
           </p>
 
           {/* Social buttons */}
