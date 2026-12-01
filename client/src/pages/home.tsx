@@ -703,10 +703,10 @@ const Hero = () => {
           >
             <div className="max-w-3xl">
               <p className="font-display text-[1.7rem] md:text-4xl font-semibold leading-[1.1] tracking-tight text-[#181612] lowercase">
-                built to get you found & keep you running
+                websites that rank. systems that run.
               </p>
               <p className="mt-3 text-base md:text-lg text-[#181612]/70 font-medium leading-snug lowercase">
-                the website that brings in the business, and the systems to scale it.
+                designed for google and ai search. built to grow with your business.
               </p>
             </div>
           </motion.div>
