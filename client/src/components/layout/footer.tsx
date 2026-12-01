@@ -1,8 +1,9 @@
 import { Link } from "wouter";
-import { Mail, Linkedin } from "lucide-react";
+import { Mail, Linkedin, MessageCircle } from "lucide-react";
 
 const LINKEDIN_URL = "https://www.linkedin.com/company/sarahdigs/";
 const EMAIL = "sarah@sarahdigs.com";
+const WHATSAPP_URL = "https://wa.me/sarahislamm";
 
 export const Footer = () => {
   return (
@@ -35,6 +36,16 @@ export const Footer = () => {
             >
               <Mail className="h-4 w-4" strokeWidth={1.75} />
               {EMAIL}
+            </a>
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Message sarahdigs on WhatsApp"
+              className="inline-flex items-center gap-2 h-9 px-3 rounded-md border border-white/15 text-sm text-[#F4F1EA]/75 hover:text-[#F4F1EA] hover:border-[#25D366] hover:bg-[#25D366]/15 transition-colors lowercase"
+            >
+              <MessageCircle className="h-4 w-4" strokeWidth={1.75} />
+              whatsapp
             </a>
           </div>
         </div>
