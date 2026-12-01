@@ -239,7 +239,7 @@ export default function TheFullDig() {
                 <span className="relative inline-block w-2 h-2 rounded-full bg-bone" />
               </span>
               <span className="text-[11px] md:text-xs font-semibold uppercase tracking-[0.22em]">
-                taking q3 2026 projects now
+                taking q1 2027 projects now
               </span>
             </a>
 

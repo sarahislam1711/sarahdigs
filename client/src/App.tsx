@@ -12,6 +12,7 @@ import ScrollProgress from "@/components/ui/ScrollProgress";
 import PageTransition from "@/components/layout/PageTransition";
 import { AnimatePresence } from "framer-motion";
 import NotFound from "@/pages/not-found";
+import VerticalLanding from "@/pages/vertical-landing";
 import Home from "@/pages/home";
 import Contact from "@/pages/contact";
 import About from "@/pages/about";
@@ -24,12 +25,17 @@ import DigInConsultations from "@/pages/dig-in-consultations";
 import DigOnDemand from "@/pages/dig-on-demand";
 import TheFullDig from "@/pages/the-full-dig";
 import { useEffect } from "react";
+import type Lenis from "lenis";
 
-function ScrollToTop() {
+function ScrollToTop({ lenisRef }: { lenisRef: React.RefObject<Lenis | null> }) {
   const [location] = useLocation();
 
   useEffect(() => {
-    window.scrollTo(0, 0);
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(0, { immediate: true });
+    } else {
+      window.scrollTo(0, 0);
+    }
   }, [location]);
 
   return null;
@@ -59,6 +65,9 @@ function Router() {
         <Route path="/dig-on-demand"><PageTransition><DigOnDemand /></PageTransition></Route>
         <Route path="/dig-in-consultations"><PageTransition><DigInConsultations /></PageTransition></Route>
         <Route path="/services/:slug"><PageTransition><ServiceDynamic /></PageTransition></Route>
+
+        {/* Vertical landing pages */}
+        <Route path="/web-design/:vertical"><PageTransition><VerticalLanding /></PageTransition></Route>
 
         <Route><PageTransition><NotFound /></PageTransition></Route>
       </Switch>
@@ -93,7 +102,7 @@ function App() {
         <CustomCursor />
         <ScrollProgressGate />
         <Toaster />
-        <ScrollToTop />
+        <ScrollToTop lenisRef={lenisRef} />
         <Router />
         <CookieConsent />
       </TooltipProvider>

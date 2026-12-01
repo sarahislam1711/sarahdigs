@@ -373,47 +373,53 @@ const AI_TOOLS = [
 
 const Manifesto = () => {
   return (
-    <section className="py-16 md:py-20 bg-[#F4F1EA] relative z-[2]">
-      <div className="container mx-auto px-6">
+    <section className="py-20 md:py-28 bg-[#F4F1EA] relative z-[2]">
+      <div className="container mx-auto px-6 max-w-4xl">
         <ScrollReveal>
-          <h2 className="font-display font-bold text-4xl md:text-6xl lg:text-7xl leading-[1.1] tracking-tight text-[#181612] max-w-5xl mx-auto text-center lowercase">
+          <h2 className="font-display font-bold text-4xl md:text-6xl lg:text-7xl leading-[1.1] tracking-tight text-[#181612] text-center lowercase">
             your website should show up where your{" "}
             <span className="text-[#6B1421]">customers</span> are looking.
           </h2>
         </ScrollReveal>
-        {/* the logos ARE the point: proof that search isn't just google */}
-        <div className="mt-10 md:mt-12 flex flex-col items-center">
-          <ScrollReveal delay={0.18}>
-            <ul className="flex flex-wrap items-center justify-center gap-4 md:gap-6">
-              {AI_TOOLS.map((tool) => (
-                <li key={tool.name}>
-                  <div
-                    className="h-12 w-12 md:h-14 md:w-14 rounded-full overflow-hidden bg-[#FBFAF6] ring-1 ring-ink/[0.08] shadow-[0_14px_30px_-6px_rgba(24,22,18,0.32),0_6px_12px_-3px_rgba(24,22,18,0.2),inset_0_1.5px_1px_rgba(255,255,255,0.95),inset_0_-2px_3px_rgba(24,22,18,0.06)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_-8px_rgba(24,22,18,0.4),0_8px_16px_-4px_rgba(24,22,18,0.24),inset_0_1.5px_1px_rgba(255,255,255,0.95),inset_0_-2px_3px_rgba(24,22,18,0.06)]"
-                    title={tool.name}
-                  >
-                    <img
-                      src={tool.src}
-                      alt={`${tool.name} logo`}
-                      className={
-                        tool.fit === "tile"
-                          ? `h-full w-full object-cover ${tool.scale ?? "scale-[1.08]"}`
-                          : "h-full w-full object-contain p-2.5"
-                      }
-                      loading="lazy"
-                    />
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </ScrollReveal>
 
-          <ScrollReveal delay={0.26}>
-            <p className="mt-8 text-lg md:text-2xl leading-snug text-ink max-w-2xl mx-auto text-center lowercase font-display font-semibold tracking-tight">
-              your customers search all of them.{" "}
-              <span className="text-[#6B1421]">sarahdigs makes sure you show up.</span>
-            </p>
-          </ScrollReveal>
-        </div>
+        <ScrollReveal delay={0.12}>
+          <p className="mt-5 md:mt-6 text-base md:text-lg leading-relaxed text-ink-mid text-center max-w-xl mx-auto lowercase">
+            that's not just google anymore. it's chatgpt, perplexity, gemini, reddit, and every ai tool that answers a question instead of listing links.
+          </p>
+        </ScrollReveal>
+
+        <ScrollReveal delay={0.2}>
+          <ul className="mt-10 md:mt-12 flex flex-wrap items-center justify-center gap-4 md:gap-5">
+            {AI_TOOLS.map((tool) => (
+              <li key={tool.name}>
+                <div
+                  className="group/logo h-11 w-11 md:h-13 md:w-13 rounded-full overflow-hidden bg-[#FBFAF6] ring-1 ring-ink/[0.08] shadow-[0_14px_30px_-6px_rgba(24,22,18,0.32),0_6px_12px_-3px_rgba(24,22,18,0.2),inset_0_1.5px_1px_rgba(255,255,255,0.95),inset_0_-2px_3px_rgba(24,22,18,0.06)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_-8px_rgba(24,22,18,0.4),0_8px_16px_-4px_rgba(24,22,18,0.24),inset_0_1.5px_1px_rgba(255,255,255,0.95),inset_0_-2px_3px_rgba(24,22,18,0.06)]"
+                  title={tool.name}
+                >
+                  <img
+                    src={tool.src}
+                    alt={`${tool.name} logo`}
+                    className={cn(
+                      "transition-all duration-500 grayscale brightness-[0.4] group-hover/logo:grayscale-0 group-hover/logo:brightness-100",
+                      tool.fit === "tile"
+                        ? `h-full w-full object-cover ${tool.scale ?? "scale-[1.08]"}`
+                        : "h-full w-full object-contain p-2.5"
+                    )}
+                    loading="lazy"
+                  />
+                </div>
+              </li>
+            ))}
+          </ul>
+        </ScrollReveal>
+
+        <ScrollReveal delay={0.3}>
+          <p className="mt-8 md:mt-10 text-center">
+            <span className="font-display font-bold text-xl md:text-2xl tracking-tight text-[#181612] lowercase">
+              we build sites that rank in all of them.
+            </span>
+          </p>
+        </ScrollReveal>
       </div>
     </section>
   );
