@@ -800,7 +800,6 @@ export default function DigInConsultations() {
       <Navbar theme="light" />
       <Hero />
       <SoundsFamiliar />
-      <ConsultationsCarousel consultations={consultations} />
       <WhatYouGet />
       <HowItWorks />
       <StealMyBrain onOpenLeadMagnet={(kind) => setLeadMagnet(kind)} />
