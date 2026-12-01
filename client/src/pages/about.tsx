@@ -7,7 +7,6 @@ import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 
-import sarahPhoto from "@/assets/Sarah - about.png";
 
 const beliefs = [
   {
@@ -103,50 +102,25 @@ export default function About() {
           02 — SARAH'S STORY (full-bleed photo background, overlaid block)
       ============================================================ */}
       <section className="relative bg-ink text-bone overflow-hidden">
-        {/* Full-bleed portrait — visible on right half, untinted */}
-        <div className="absolute inset-y-0 right-0 w-full md:w-3/5 lg:w-1/2 overflow-hidden flex items-center justify-center">
-          <img
-            src={sarahPhoto}
-            alt=""
-            aria-hidden="true"
-            className="w-full h-full max-h-[90%] object-contain object-center"
-          />
-        </div>
-        {/* Left-side ink slab — solid on left, clean cut off where photo begins */}
+        {/* Grain overlay */}
         <div
-          className="absolute inset-y-0 left-0 w-full md:w-2/5 lg:w-1/2 bg-ink pointer-events-none"
+          className="absolute inset-0 opacity-[0.12] mix-blend-overlay pointer-events-none"
           aria-hidden="true"
-        />
-        {/* Soft edge fade so the cut isn't a hard vertical line */}
-        <div
-          className="hidden md:block absolute inset-y-0 pointer-events-none"
           style={{
-            left: "calc(40% - 60px)",
-            width: "120px",
-            background:
-              "linear-gradient(to right, rgba(24,22,18,1) 0%, rgba(24,22,18,0) 100%)",
+            backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E")`,
+            backgroundSize: "256px 256px",
           }}
-          aria-hidden="true"
-        />
-        <div
-          className="hidden lg:block absolute inset-y-0 pointer-events-none"
-          style={{
-            left: "calc(50% - 60px)",
-            width: "120px",
-            background:
-              "linear-gradient(to right, rgba(24,22,18,1) 0%, rgba(24,22,18,0) 100%)",
-          }}
-          aria-hidden="true"
         />
 
-        <div className="relative container mx-auto px-6 lg:px-12 max-w-7xl py-8 md:py-10 lg:py-12">
+        <div className="relative container mx-auto px-6 lg:px-12 max-w-7xl py-16 md:py-20 lg:py-24">
           <div className="grid grid-cols-12 gap-x-6 lg:gap-x-10">
+            {/* Left column — section marker + headline */}
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-100px" }}
               transition={{ duration: 0.8, ease: "easeOut" }}
-              className="col-span-12 lg:col-span-8 max-w-2xl"
+              className="col-span-12 lg:col-span-5"
             >
               {/* Section marker */}
               <div className="flex items-baseline gap-4 mb-10">
@@ -158,12 +132,23 @@ export default function About() {
                 </span>
               </div>
 
-              <h2 className="font-display font-semibold tracking-tighter text-4xl md:text-5xl leading-[1.05] lowercase mb-10 text-bone">
+              <h2 className="font-display font-semibold tracking-tighter text-4xl md:text-5xl lg:text-6xl leading-[1.05] lowercase mb-10 lg:mb-0 text-bone">
                 a website should<br />
                 <span className="italic text-oxblood-tint">bring you business.</span>
               </h2>
+            </motion.div>
 
-              {/* Body copy with editorial sub-leads */}
+            {/* Right column — body copy + signature */}
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-100px" }}
+              transition={{ duration: 0.8, ease: "easeOut", delay: 0.15 }}
+              className="col-span-12 lg:col-span-6 lg:col-start-7 flex flex-col justify-center"
+            >
+              {/* Thin editorial rule above body on desktop */}
+              <div className="hidden lg:block h-px w-full bg-bone/10 mb-10" />
+
               <div className="space-y-6 text-base md:text-lg leading-relaxed text-bone lowercase max-w-xl">
                 <p>
                   i spent years watching businesses pour money into websites that looked fine and did nothing. no new customers, no calls, no reason for anyone to remember them.
