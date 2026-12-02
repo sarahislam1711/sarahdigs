@@ -3,7 +3,7 @@ import { Footer } from "@/components/layout/footer";
 import SEO from "@/components/SEO";
 import { serviceSchema } from "@/lib/schema";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, ArrowDown, Check, Users, X, Scale, Stethoscope, HardHat, Briefcase, Scissors, Building2, Dumbbell, Camera, Utensils } from "lucide-react";
+import { ArrowRight, ArrowDown, Check, Users, X } from "lucide-react";
 import { motion, useInView } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { openCalendly } from "@/lib/calendly";
@@ -118,15 +118,18 @@ const Stat = ({ value, label }: { value: string; label: string }) => {
 };
 
 const industries = [
-  { icon: Scale, name: "law firms", example: "family law, immigration, personal injury" },
-  { icon: Stethoscope, name: "healthcare + dental", example: "dental offices, dermatology, med spas, chiropractic, veterinary" },
-  { icon: HardHat, name: "construction + trades", example: "general contractors, hvac, plumbing, electrical, landscaping" },
-  { icon: Briefcase, name: "consulting + finance", example: "management, hr, it, accounting, financial advisors, wealth management" },
-  { icon: Building2, name: "real estate", example: "agencies, property management, brokerages, architecture, interior design" },
-  { icon: Scissors, name: "beauty + wellness", example: "salons, spas, aesthetics clinics, physical therapy" },
-  { icon: Dumbbell, name: "fitness + coaching", example: "personal trainers, studios, nutrition" },
-  { icon: Camera, name: "creative + staffing", example: "photography, videography, event planning, recruiting agencies" },
-  { icon: Utensils, name: "food + hospitality", example: "restaurants, catering, boutique hotels" },
+  { name: "law firms", stat: "96%", statLine: "of people seeking legal advice search online first", gradient: "from-stone-800 via-stone-700 to-stone-900" },
+  { name: "dental offices", stat: "77%", statLine: "of patients search online before choosing a dentist", gradient: "from-slate-800 via-slate-700 to-slate-900" },
+  { name: "beauty clinics", stat: "73%", statLine: "of aesthetics clients discover providers via search", gradient: "from-zinc-800 via-zinc-700 to-zinc-900" },
+  { name: "construction", stat: "85%", statLine: "of homeowners search online before hiring a contractor", gradient: "from-amber-950 via-stone-800 to-stone-900" },
+  { name: "hvac + plumbing", stat: "82%", statLine: "of service calls start with a google search", gradient: "from-stone-900 via-slate-800 to-stone-800" },
+  { name: "real estate", stat: "97%", statLine: "of home buyers use online search in their process", gradient: "from-slate-900 via-stone-800 to-slate-800" },
+  { name: "consulting firms", stat: "62%", statLine: "of consulting clients research firms online first", gradient: "from-zinc-900 via-stone-800 to-zinc-800" },
+  { name: "financial advisors", stat: "71%", statLine: "of investors research advisors online before meeting", gradient: "from-stone-800 via-zinc-800 to-stone-900" },
+  { name: "restaurants", stat: "90%", statLine: "of diners check a restaurant online before visiting", gradient: "from-amber-950 via-amber-900 to-stone-900" },
+  { name: "fitness + coaching", stat: "81%", statLine: "of gym-seekers search online before signing up", gradient: "from-slate-800 via-zinc-800 to-slate-900" },
+  { name: "events", stat: "68%", statLine: "of event planners find vendors through search", gradient: "from-stone-900 via-stone-800 to-zinc-900" },
+  { name: "veterinary clinics", stat: "74%", statLine: "of pet owners search for a vet online", gradient: "from-zinc-800 via-stone-800 to-zinc-900" },
 ];
 
 const tiers = [
@@ -367,9 +370,9 @@ export default function TheFullDig() {
       </section>
 
       {/* 03 — INDUSTRIES */}
-      <section className="bg-ink py-16 md:py-20">
-        <div className="container mx-auto px-6 lg:px-12 max-w-6xl">
-          <div className="text-center mb-14">
+      <section className="bg-ink py-16 md:py-24">
+        <div className="container mx-auto px-6 lg:px-12 max-w-7xl">
+          <div className="text-center mb-16">
             <div className="flex items-center justify-center gap-3 mb-4">
               <span className="h-px w-8 bg-oxblood-tint/40" />
               <span className="text-oxblood-tint font-semibold uppercase tracking-[0.22em] text-xs">
@@ -381,34 +384,62 @@ export default function TheFullDig() {
               your clients search before they book.
             </h2>
             <p className="text-bone/60 text-base md:text-lg leading-relaxed lowercase max-w-xl mx-auto">
-              we build websites for businesses where being found online is the difference between growing and guessing.
+              the businesses below live and die by search. we make sure they win it.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {industries.map((ind) => (
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4">
+            {industries.map((ind, i) => (
               <motion.div
                 key={ind.name}
-                initial={{ opacity: 0, y: 12 }}
+                initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
-                transition={{ duration: 0.4 }}
-                className="group flex items-start gap-4 p-5 rounded-md border border-bone/10 hover:border-oxblood/40 hover:bg-bone/5 transition-all duration-300"
+                transition={{ duration: 0.5, delay: i * 0.04 }}
+                className={`group relative overflow-hidden rounded-lg bg-gradient-to-br ${ind.gradient} aspect-[4/3] cursor-default`}
               >
-                <span className="shrink-0 flex items-center justify-center w-10 h-10 rounded-md bg-oxblood/15 text-oxblood-tint group-hover:bg-oxblood/25 transition-colors">
-                  <ind.icon className="w-5 h-5" strokeWidth={1.75} />
-                </span>
-                <div>
-                  <h3 className="font-display font-semibold text-bone text-base lowercase mb-1">{ind.name}</h3>
-                  <p className="text-bone/50 text-sm lowercase leading-snug">{ind.example}</p>
+                {/* gradient overlay for depth */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+
+                {/* subtle pattern overlay */}
+                <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: "radial-gradient(circle at 1px 1px, white 1px, transparent 0)", backgroundSize: "24px 24px" }} />
+
+                {/* content */}
+                <div className="relative h-full flex flex-col justify-end p-5 md:p-6">
+                  <h3 className="font-display font-bold text-bone text-lg md:text-xl leading-tight lowercase mb-1 group-hover:text-oxblood-tint transition-colors duration-300">
+                    {ind.name}
+                  </h3>
+
+                  {/* stat - slides up on hover */}
+                  <div className="overflow-hidden max-h-0 group-hover:max-h-20 transition-all duration-500 ease-out">
+                    <div className="pt-3 border-t border-bone/15 mt-3">
+                      <span className="font-display font-extrabold text-oxblood-tint text-2xl md:text-3xl tabular-nums tracking-tight">
+                        {ind.stat}
+                      </span>
+                      <p className="text-bone/55 text-xs md:text-sm lowercase leading-snug mt-1">
+                        {ind.statLine}
+                      </p>
+                    </div>
+                  </div>
                 </div>
+
+                {/* hover glow */}
+                <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-t from-oxblood/20 via-transparent to-transparent pointer-events-none" />
               </motion.div>
             ))}
           </div>
 
-          <p className="text-center text-bone/40 text-sm mt-8 lowercase">
-            don't see your industry? if your clients search before they buy, we can help.
-          </p>
+          <div className="text-center mt-12">
+            <p className="text-bone/50 text-sm lowercase mb-4">
+              don't see your industry?
+            </p>
+            <button
+              onClick={() => openCalendly()}
+              className="inline-flex items-center gap-2 text-sm font-medium text-oxblood-tint hover:text-bone border border-oxblood-tint/30 hover:border-oxblood-tint hover:bg-oxblood/20 rounded-md px-5 py-2.5 transition-all duration-300 lowercase cursor-pointer"
+            >
+              let's see if we're a fit <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
         </div>
       </section>
 
