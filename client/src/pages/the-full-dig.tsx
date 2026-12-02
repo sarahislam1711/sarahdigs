@@ -396,7 +396,7 @@ export default function TheFullDig() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
                 transition={{ duration: 0.5, delay: i * 0.04 }}
-                className={`group relative overflow-hidden rounded-lg bg-gradient-to-br ${ind.gradient} aspect-[4/3] cursor-default`}
+                className={`group relative overflow-hidden rounded-lg bg-gradient-to-br ${ind.gradient} min-h-[200px] md:min-h-[220px] cursor-default`}
               >
                 {/* gradient overlay for depth */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
@@ -411,7 +411,7 @@ export default function TheFullDig() {
                   </h3>
 
                   {/* stat - slides up on hover */}
-                  <div className="overflow-hidden max-h-0 group-hover:max-h-20 transition-all duration-500 ease-out">
+                  <div className="overflow-hidden max-h-0 group-hover:max-h-28 transition-all duration-500 ease-out">
                     <div className="pt-3 border-t border-bone/15 mt-3">
                       <span className="font-display font-extrabold text-oxblood-tint text-2xl md:text-3xl tabular-nums tracking-tight">
                         {ind.stat}
