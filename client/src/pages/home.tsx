@@ -1,4 +1,6 @@
-import { useState, useEffect, useCallback, useRef } from "react";
+import { useState, useEffect, useLayoutEffect, useCallback, useRef } from "react";
+import gsap from "gsap";
+import ScrollTrigger from "gsap/ScrollTrigger";
 import type { ProcessStep, Service, Project } from "@shared/schema";
 import { motion, AnimatePresence, useInView, useScroll, useTransform } from "framer-motion";
 import {
@@ -41,7 +43,6 @@ import logoChatgpt from "@/assets/chatgpt-logo.webp";
 import logoPerplexity from "@/assets/perplexity-logo.png";
 import logoGemini from "@/assets/gemini-logo.webp";
 import logoClaude from "@/assets/claude-logo.png";
-import logoReddit from "@/assets/reddit-logo.jpeg";
 import logoGoogle from "@/assets/google-logo.png";
 
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
@@ -171,7 +172,7 @@ const HowWeWork = () => {
   ];
 
   return (
-    <section className="py-12 md:py-16 bg-[#F4F1EA] relative z-[2]">
+    <section className="py-16 md:py-20 bg-[#F4F1EA] relative z-[2]">
       <div className="container mx-auto px-6">
         <ScrollReveal>
           <div className="flex flex-col items-center text-center gap-3 mb-12 md:mb-16">
@@ -236,7 +237,7 @@ const HowWeWork = () => {
 
 const FullDigTeaser = () => {
   return (
-    <section className="py-12 md:py-16 bg-[#F4F1EA] text-[#F4F1EA] relative z-[2]">
+    <section className="py-16 md:py-20 bg-[#F4F1EA] text-[#F4F1EA] relative z-[2]">
       <div className="container mx-auto px-6">
         <ScrollReveal>
         <div className="bg-[#181612] rounded-md p-10 md:p-16 lg:p-20 grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-16">
@@ -336,12 +337,11 @@ const AI_TOOLS = [
   { name: "Perplexity", src: logoPerplexity, fit: "tile", scale: "scale-[1.25]" },
   { name: "Gemini", src: logoGemini, fit: "glyph" },
   { name: "Claude", src: logoClaude, fit: "tile", scale: "scale-[1.02]" },
-  { name: "Reddit", src: logoReddit, fit: "tile", scale: "scale-[1.02]" },
 ];
 
 const Manifesto = () => {
   return (
-    <section className="py-20 md:py-28 bg-[#F4F1EA] relative z-[2]">
+    <section className="py-20 md:py-24 bg-[#F4F1EA] relative z-[2]">
       <div className="container mx-auto px-6 max-w-4xl">
         <ScrollReveal>
           <h2 className="font-display font-bold text-4xl md:text-5xl lg:text-6xl leading-[1.1] tracking-tight text-[#181612] text-center lowercase">
@@ -351,7 +351,7 @@ const Manifesto = () => {
 
         <ScrollReveal delay={0.12}>
           <p className="mt-5 md:mt-6 text-base md:text-lg leading-relaxed text-ink-mid text-center max-w-2xl mx-auto lowercase">
-            google, chatgpt, perplexity, gemini, reddit & every other ai tool. these are where your customers look first. we make sure you're there.
+            google, chatgpt, perplexity, gemini & every other ai tool. these are where your customers look first. we make sure you're there.
           </p>
         </ScrollReveal>
 
@@ -435,7 +435,7 @@ const MeetSarah = () => {
 
 const ProblemStatement = () => {
   return (
-    <section className="py-16 md:py-24 bg-[#F4F1EA] relative z-[2]">
+    <section className="py-16 md:py-20 bg-[#F4F1EA] relative z-[2]">
       <div className="container mx-auto px-6">
         <ScrollReveal>
           <p className="font-display text-2xl md:text-4xl font-normal leading-[1.25] tracking-tight text-[#181612] max-w-4xl lowercase">
@@ -493,7 +493,7 @@ const ProblemSolution = () => {
   const titleLine2 = titleParts[1]?.trim() || "";
 
   return (
-    <section className="py-20 bg-transparent text-[#181612]">
+    <section className="py-16 md:py-20 bg-transparent text-[#181612]">
       <div className="container mx-auto px-6">
         {/* Problem Part */}
         <div className="flex flex-col md:flex-row gap-12 md:gap-24 mb-12">
@@ -568,12 +568,7 @@ const ProblemSolution = () => {
 
 const Hero = () => {
   const heroRef = useRef<HTMLElement | null>(null);
-  const { scrollYProgress } = useScroll({
-    target: heroRef,
-    offset: ["start start", "end start"],
-  });
-  const bgY = useTransform(scrollYProgress, [0, 1], [0, 150]);
-  const textY = useTransform(scrollYProgress, [0, 1], [0, 80]);
+  const heroInnerRef = useRef<HTMLDivElement | null>(null);
 
   const { data: homeContent } = useQuery<Record<string, any>>({
     queryKey: ["/api/page-content/home"],
@@ -596,118 +591,139 @@ const Hero = () => {
     return () => clearInterval(interval);
   }, [words.length]);
 
+  useLayoutEffect(() => {
+    if (!heroInnerRef.current || !heroRef.current) return;
+
+    const ctx = gsap.context(() => {
+      gsap.to(heroInnerRef.current, {
+        scale: 0.95,
+        borderRadius: "20px",
+        boxShadow: "0 30px 60px -15px rgba(24,22,18,0.25)",
+        scrollTrigger: {
+          trigger: heroRef.current,
+          start: "top top",
+          end: "60% top",
+          scrub: 0.5,
+        },
+      });
+    }, heroRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
     <section
       ref={heroRef}
-      className="flex flex-col justify-center min-h-screen pt-[200px] pb-[120px] relative overflow-hidden"
+      className="relative z-[3] bg-[#F4F1EA]"
     >
-      {/* Faded background portrait — parallax */}
-      <motion.div
-        style={{ y: bgY }}
-        className="absolute inset-0 pointer-events-none"
+      <div
+        ref={heroInnerRef}
+        className="flex flex-col justify-center min-h-screen pt-[140px] md:pt-[200px] pb-[80px] md:pb-[120px] relative overflow-hidden origin-top will-change-transform"
+        style={{ backgroundColor: '#F4F1EA' }}
       >
-        <div
-          className="absolute inset-0"
-          style={{
-            backgroundImage: `url(${heroBg})`,
-            backgroundSize: 'cover',
-            backgroundPosition: 'center 45%',
-            opacity: 0.4,
-          }}
-        />
-        {/* Directional wash: bone fades in strongly on the left (behind the
-            text) and clears toward the right so the portrait stays visible. */}
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              'linear-gradient(90deg, rgba(244,241,234,0.94) 0%, rgba(244,241,234,0.82) 34%, rgba(244,241,234,0.45) 62%, rgba(244,241,234,0.15) 100%)',
-          }}
-        />
-      </motion.div>
+        {/* Faded background portrait */}
+        <div className="absolute inset-0 pointer-events-none">
+          <div
+            className="absolute inset-0"
+            style={{
+              backgroundImage: `url(${heroBg})`,
+              backgroundSize: 'cover',
+              backgroundPosition: 'center 45%',
+              opacity: 0.4,
+            }}
+          />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                'linear-gradient(90deg, rgba(244,241,234,0.94) 0%, rgba(244,241,234,0.82) 34%, rgba(244,241,234,0.45) 62%, rgba(244,241,234,0.15) 100%)',
+            }}
+          />
+        </div>
 
-      <motion.div style={{ y: textY }} className="container mx-auto px-6 relative z-10">
-        <div className="max-w-fit md:pl-8 lg:pl-12">
-          <motion.h1
-            initial={{ opacity: 0, y: 50 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-            className="font-display text-5xl md:text-7xl lg:text-8xl font-black leading-[0.9] tracking-tighter mb-5 lowercase text-[#181612]"
-          >
-            sarah<span className="text-[#6B1421]">digs</span> <br />
-            <div className="md:whitespace-nowrap">
-              <span className="inline-block mr-4">into</span>
-              <div className="h-[1em] overflow-hidden inline-flex align-top text-[#6B1421]">
-                <AnimatePresence mode="wait">
-                  <motion.span
-                    key={words[index]}
-                    initial={{ y: "100%" }}
-                    animate={{ y: 0 }}
-                    exit={{ y: "-100%" }}
-                    transition={{ duration: 0.5, ease: "easeInOut" }}
-                    className="block text-[#6B1421] px-2 md:px-6 rounded-md border border-[#6B1421]"
-                  >
-                    {words[index]}
-                  </motion.span>
-                </AnimatePresence>
+        <div className="container mx-auto px-6 relative z-10">
+          <div className="max-w-fit md:pl-8 lg:pl-12">
+            <motion.h1
+              initial={{ opacity: 0, y: 50 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, ease: "easeOut" }}
+              className="font-display text-[2.6rem] sm:text-5xl md:text-7xl lg:text-8xl font-black leading-[0.9] tracking-tighter mb-5 lowercase text-[#181612]"
+            >
+              sarah<span className="text-[#6B1421]">digs</span> <br />
+              <div className="md:whitespace-nowrap">
+                <span className="inline-block mr-4">into</span>
+                <div className="h-[1em] overflow-hidden inline-flex align-top text-[#6B1421]">
+                  <AnimatePresence mode="wait">
+                    <motion.span
+                      key={words[index]}
+                      initial={{ y: "100%" }}
+                      animate={{ y: 0 }}
+                      exit={{ y: "-100%" }}
+                      transition={{ duration: 0.5, ease: "easeInOut" }}
+                      className="block text-[#6B1421] px-2 md:px-6 rounded-md border border-[#6B1421]"
+                    >
+                      {words[index]}
+                    </motion.span>
+                  </AnimatePresence>
+                </div>
               </div>
-            </div>
-          </motion.h1>
+            </motion.h1>
+
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.5, duration: 0.8 }}
+              className="flex flex-col md:flex-row justify-between gap-8 md:items-end w-full"
+            >
+              <div className="max-w-3xl">
+                <p className="font-display text-[1.7rem] md:text-4xl font-semibold leading-[1.1] tracking-tight text-[#181612] lowercase">
+                  websites that bring you business. systems that run it.
+                </p>
+                <p className="mt-3 text-base md:text-lg text-[#181612]/70 font-medium leading-snug lowercase">
+                  built for google, ai search, and the way your buyers actually look for you.
+                </p>
+              </div>
+            </motion.div>
+          </div>
 
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.5, duration: 0.8 }}
-            className="flex flex-col md:flex-row justify-between gap-8 md:items-end w-full"
+            className="mt-8 md:mt-12 flex flex-row gap-3 md:gap-4 md:pl-8 lg:pl-12"
           >
-            <div className="max-w-3xl">
-              <p className="font-display text-[1.7rem] md:text-4xl font-semibold leading-[1.1] tracking-tight text-[#181612] lowercase">
-                websites that bring you business. systems that run it.
-              </p>
-              <p className="mt-3 text-base md:text-lg text-[#181612]/70 font-medium leading-snug lowercase">
-                built for google, ai search, and the way your buyers actually look for you.
-              </p>
-            </div>
-          </motion.div>
-        </div>
-
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.5, duration: 0.8 }}
-          className="mt-12 flex flex-col sm:flex-row gap-6 md:pl-8 lg:pl-12"
-        >
-          <Link href="/the-full-dig">
+            <Link href="/the-full-dig">
+              <Button
+                size="sm"
+                className="text-sm md:text-base h-10 md:h-11 px-5 md:px-6 group cursor-pointer bg-[#181612] hover:bg-[#8C2331] text-[#F4F1EA] rounded-md transition-colors"
+              >
+                see how it works
+                <ArrowRight className="ml-1.5 h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+              </Button>
+            </Link>
             <Button
-              size="lg"
-              className="text-base h-12 px-7 w-fit shrink-0 group cursor-pointer bg-[#181612] hover:bg-[#8C2331] text-[#F4F1EA] rounded-md transition-colors"
+              size="sm"
+              variant="outline"
+              onClick={() => openCalendly()}
+              className="text-sm md:text-base h-10 md:h-11 px-5 md:px-6 cursor-pointer border border-[#181612] text-[#181612] hover:border-[#8C2331] hover:text-[#8C2331] hover:bg-transparent rounded-md transition-colors"
             >
-              see how it works
-              <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+              book a call
+              <ArrowRight className="ml-1.5 h-3.5 w-3.5" />
             </Button>
-          </Link>
-          <Button
-            size="lg"
-            variant="outline"
-            onClick={() => openCalendly()}
-            className="text-base h-12 px-7 w-fit shrink-0 cursor-pointer border border-[#181612] text-[#181612] hover:border-[#8C2331] hover:text-[#8C2331] hover:bg-transparent rounded-md transition-colors"
-          >
-            book a free strategy call
-            <ArrowRight className="ml-2 h-4 w-4" />
-          </Button>
-        </motion.div>
+          </motion.div>
 
-      </motion.div>
+        </div>
+      </div>
     </section>
   );
 };
 
 const ProofSection = () => {
   return (
-    <section className="bg-[#F4F1EA] relative z-[2] pb-12 md:pb-14">
+    <section className="bg-[#F4F1EA] relative z-[2] py-16 md:py-20">
       <div className="container mx-auto px-6">
         <ScrollReveal>
-          <div className="border-t border-[#181612]/15 pt-12 md:pt-16">
+          <div className="pt-12 md:pt-16">
             <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#6B1421] block mb-6 text-center">
               the work, in numbers
             </span>
@@ -752,7 +768,7 @@ const Process = () => {
   const steps = processSteps.length > 0 ? processSteps : defaultSteps;
 
   return (
-    <section className="pt-20 pb-32 bg-[#E7E2D6] text-[#181612]">
+    <section className="py-16 md:py-20 bg-[#E7E2D6] text-[#181612]">
       <div className="container mx-auto px-6">
         <div className="mb-24 text-center md:text-left">
           <TextReveal text={processData.headline} tag="h2" className="text-5xl md:text-7xl font-bold tracking-tighter mb-6" />
@@ -809,7 +825,7 @@ const WhatWeBuild = () => {
   ];
 
   return (
-    <section className="py-10 md:py-14 bg-[#F4F1EA] relative z-[2]">
+    <section className="py-16 md:py-20 bg-[#F4F1EA] relative z-[2]">
       <div className="container mx-auto px-6 max-w-5xl">
         <ScrollReveal>
           <div className="flex flex-col items-center text-center gap-4 mb-10 md:mb-12">
@@ -925,7 +941,7 @@ const WhyMe = () => {
   const features = whyMeData.features || [];
 
   return (
-    <section className="py-20 bg-transparent text-[#181612]">
+    <section className="py-16 md:py-20 bg-transparent text-[#181612]">
       <div className="container mx-auto px-6">
         <div className="bg-[#1B1B1B] rounded-md p-12 md:p-24 text-white">
           <div className="mb-20">
@@ -976,7 +992,7 @@ const Testimonials = () => {
   ];
 
   return (
-    <section className="pt-6 pb-12 md:pt-8 md:pb-14 bg-[#F4F1EA] relative z-[2]">
+    <section className="py-16 md:py-20 bg-[#F4F1EA] relative z-[2]">
       <div className="container mx-auto px-6">
         <div className="flex justify-between items-end mb-10 md:mb-14">
           <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#6B1421]">
@@ -1058,7 +1074,7 @@ const SelectedWork = () => {
   ];
 
   return (
-    <section className="py-8 bg-[#F4F1EA] relative">
+    <section className="py-16 md:py-20 bg-[#F4F1EA] relative">
       <div className="container mx-auto px-6">
         <div>
           <ScrollReveal>
@@ -1161,7 +1177,7 @@ const SelectedWork = () => {
 
 const NotSureWhereToStart = () => {
   return (
-    <section className="pt-12 pb-10 bg-[#F4F1EA] relative">
+    <section className="py-16 md:py-20 bg-[#F4F1EA] relative">
       <div className="container mx-auto px-6 relative">
         <ScrollReveal>
           <h2 className="font-display font-bold text-3xl md:text-5xl lg:text-6xl leading-[1.05] tracking-tight text-[#181612] mb-8 lowercase max-w-4xl">
@@ -1261,7 +1277,7 @@ const Contact = () => {
 
 
   return (
-    <section className="py-12 md:py-16 bg-[#F4F1EA] text-[#181612] relative z-[2]">
+    <section className="py-16 md:py-20 bg-[#F4F1EA] text-[#181612] relative z-[2]">
       <div className="container mx-auto px-6">
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.1fr] gap-12 lg:gap-16 max-w-6xl mx-auto">
           <div className="flex flex-col justify-center">
