@@ -344,15 +344,14 @@ const Manifesto = () => {
     <section className="py-20 md:py-28 bg-[#F4F1EA] relative z-[2]">
       <div className="container mx-auto px-6 max-w-4xl">
         <ScrollReveal>
-          <h2 className="font-display font-bold text-4xl md:text-6xl lg:text-7xl leading-[1.1] tracking-tight text-[#181612] text-center lowercase">
-            your website should show up where your{" "}
-            <span className="text-[#6B1421]">customers</span> are looking.
+          <h2 className="font-display font-bold text-4xl md:text-5xl lg:text-6xl leading-[1.1] tracking-tight text-[#181612] text-center lowercase">
+            show up where your <span className="text-[#6B1421]">customers</span> are looking.
           </h2>
         </ScrollReveal>
 
         <ScrollReveal delay={0.12}>
-          <p className="mt-5 md:mt-6 text-base md:text-lg leading-relaxed text-ink-mid text-center max-w-xl mx-auto lowercase">
-            that's not just google anymore. it's chatgpt, perplexity, gemini, reddit, and every ai tool that answers a question instead of listing links.
+          <p className="mt-5 md:mt-6 text-base md:text-lg leading-relaxed text-ink-mid text-center max-w-2xl mx-auto lowercase">
+            google, chatgpt, perplexity, gemini, reddit & every other ai tool. these are where your customers look first. we make sure you're there.
           </p>
         </ScrollReveal>
 
@@ -379,14 +378,6 @@ const Manifesto = () => {
               </li>
             ))}
           </ul>
-        </ScrollReveal>
-
-        <ScrollReveal delay={0.3}>
-          <p className="mt-8 md:mt-10 text-center">
-            <span className="font-display font-bold text-xl md:text-2xl tracking-tight text-[#181612] lowercase">
-              we build sites that rank in all of them.
-            </span>
-          </p>
         </ScrollReveal>
       </div>
     </section>
@@ -620,7 +611,7 @@ const Hero = () => {
           style={{
             backgroundImage: `url(${heroBg})`,
             backgroundSize: 'cover',
-            backgroundPosition: 'center 48%',
+            backgroundPosition: 'center 45%',
             opacity: 0.4,
           }}
         />
@@ -671,10 +662,10 @@ const Hero = () => {
           >
             <div className="max-w-3xl">
               <p className="font-display text-[1.7rem] md:text-4xl font-semibold leading-[1.1] tracking-tight text-[#181612] lowercase">
-                websites that rank. systems that run.
+                websites that bring you business. systems that run it.
               </p>
               <p className="mt-3 text-base md:text-lg text-[#181612]/70 font-medium leading-snug lowercase">
-                designed for google and ai search. built to grow with your business.
+                built for google, ai search, and the way your buyers actually look for you.
               </p>
             </div>
           </motion.div>
@@ -809,10 +800,10 @@ const WhatWeBuild = () => {
     },
     {
       label: "get running",
-      blurb: "the internal tools that carry the work once it lands.",
+      blurb: "the systems that run after the client says yes.",
       items: [
-        { title: "internal systems", icon: Wrench, note: "software that runs the business day to day." },
-        { title: "email & growth", icon: TrendingUp, note: "automated sequences that keep the pipeline moving." },
+        { title: "automation & dashboards", icon: Wrench, note: "custom workflows, dashboards, and integrations that replace the manual work." },
+        { title: "email & growth", icon: TrendingUp, note: "automated sequences, lead tracking, and reporting that runs without you." },
       ],
     },
   ];

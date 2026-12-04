@@ -42,6 +42,12 @@ export const redirects: RedirectRule[] = [
   // Any other slug that ever existed on the consultations page.
   { from: "/dig-in-consultations/:slug", to: "/dig-in-consultations" },
 
+  // ── Removed vertical landing pages → industries section on the-full-dig ──
+  { from: "/web-design/law-firms", to: "/the-full-dig" },
+  { from: "/web-design/dentists", to: "/the-full-dig" },
+  { from: "/web-design/construction", to: "/the-full-dig" },
+  { from: "/web-design/:vertical", to: "/the-full-dig" },
+
   // ── Journal removal (specific first, catch-alls last) ──
   // Published posts map to the service that answers the same question.
   { from: "/journal/post/how-to-get-your-business-found-on-ai-search-in-2026", to: "/the-full-dig" },
